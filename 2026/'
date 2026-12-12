@@ -1,0 +1,50 @@
+use std::char;
+use std::collections::HashMap;
+use std::str::Chars;
+
+use a2026::aoc::get_input;
+
+fn main() {
+    let input = get_input(2);
+    todo!()
+}
+
+fn part1(input: &str, program: &str) -> u64 {
+    let mut color_map: HashMap<char, (Vec<u64>, u64)> = HashMap::new();
+    for (i, ch) in input.chars().enumerate() {
+        let pair = color_map.entry(ch).or_insert((Vec::new(), 0));
+        pair.0.push(i as u64);
+    }
+    let mut distance = 0;
+    for (_, ch) in program.chars().enumerate() {
+        color_map.entry(ch).and_modify(|_pair| {
+            let pos = _pair.0[_pair.1 as usize];
+            println!("{pos}");
+            distance += pos;
+            _pair.1 += 1;
+        });
+    }
+
+    distance
+}
+
+mod tests {
+    use super::*;
+
+    const INPUT_DUDE: &str = r"roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv";
+
+    #[test]
+    fn example_input() {
+        let cases = [
+            ("obbvb", 16),
+            ("roygbv", 11),
+            ("vbgyor", 30),
+            ("vvvvvv", 35),
+        ];
+
+        for case in cases {
+            let result = part1(INPUT_DUDE, case.0);
+            assert_eq!(case.1, result);
+        }
+    }
+}
